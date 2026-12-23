@@ -1,0 +1,14 @@
+name: Personal Budget Planner CI
+on: [push, pull_request]
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: for file in js/*.js; do node --check "$file"; done
+      - name: Run tests
+        run: node --test

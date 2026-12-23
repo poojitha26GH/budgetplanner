@@ -1,0 +1,2 @@
+import{getTransactions}from"./storage.js";
+export function initReports(){document.querySelector("#export-csv").addEventListener("click",()=>{const rows=[["Description","Category","Date","Type","Amount"],...getTransactions().map(x=>[x.description,x.category,x.date,x.type,x.amount])],csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="personal-budget-report.csv";a.click();URL.revokeObjectURL(url)})}
