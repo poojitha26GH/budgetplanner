@@ -1,60 +1,52 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
-<thead>
-    <tr>
-        <th>Description</th>
-        <th>Category</th>
-        <th>Date</th>
-        <th>Type</th>
-        <th>Amount</th>
-        <th>Actions</th>
-    </tr>
-</thead>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Budget Planner</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
 
 <body>
 
-    <!-- Header -->
     <header>
-        <p>YOUR MONEY, MADE CLEAR</p>
-        <h1>Personal Budget Planner</h1>
-        <p>Track your income, expenses and monthly goals.</p>
+        <div class="header-content">
+            <p class="eyebrow">YOUR MONEY, MADE CLEAR</p>
+            <h1>Personal Budget Planner</h1>
+            <p>Take control of your money, one step at a time.</p>
+        </div>
     </header>
 
     <main>
 
-        <!-- Dashboard Summary -->
+        <section class="dashboard-intro">
+            <div>
+                <h2>Dashboard Overview</h2>
+                <p>Here's a summary of your finances.</p>
+            </div>
+        </section>
+
         <section id="summary" class="summary"></section>
 
         <div class="columns">
 
-            <!-- Add Transaction -->
             <section class="panel">
-
                 <h2>Add a Transaction</h2>
 
                 <form id="transaction-form">
 
                     <label>Description</label>
-                    <input
-                        name="description"
-                        type="text"
-                        required
-                        maxlength="60"
-                        placeholder="e.g. Bus pass"
-                    >
+                    <input name="description" type="text"
+                        required maxlength="60"
+                        placeholder="e.g. Bus pass">
 
                     <div class="two">
-
                         <div>
                             <label>Amount (₹)</label>
-                            <input
-                                name="amount"
-                                type="number"
-                                min="0.01"
-                                step="0.01"
-                                required
-                            >
+                            <input name="amount" type="number"
+                                min="0.01" step="0.01" required>
                         </div>
 
                         <div>
@@ -64,11 +56,9 @@
                                 <option value="income">Income</option>
                             </select>
                         </div>
-
                     </div>
 
                     <label>Category</label>
-
                     <select name="category">
                         <option>Food</option>
                         <option>Transport</option>
@@ -80,34 +70,22 @@
                     </select>
 
                     <label>Date</label>
-
-                    <input
-                        name="date"
-                        id="date"
-                        type="date"
-                        required
-                    >
+                    <input name="date" id="date"
+                        type="date" required>
 
                     <button type="submit">Add Transaction</button>
-
                     <p id="form-message"></p>
 
                 </form>
-
             </section>
 
-
-            <!-- Budget Management -->
             <section class="panel budget-section">
-
                 <h2>Monthly Budget Management</h2>
-
                 <p>Set spending limits for different categories.</p>
 
                 <form id="budget-form">
 
                     <label for="budget-category">Category</label>
-
                     <select id="budget-category" required>
                         <option value="Food">Food</option>
                         <option value="Transport">Transport</option>
@@ -119,44 +97,32 @@
                     </select>
 
                     <label for="budget-limit">Monthly Limit (₹)</label>
-
-                    <input
-                        id="budget-limit"
-                        type="number"
-                        min="0.01"
-                        step="0.01"
-                        placeholder="Enter budget amount"
-                        required
-                    >
+                    <input id="budget-limit" type="number"
+                        min="0.01" step="0.01"
+                        placeholder="Enter budget amount" required>
 
                     <button type="submit">Set Budget</button>
-
                 </form>
 
                 <div class="budget-display">
-
                     <h3>Your Monthly Budgets</h3>
-
                     <div id="budget-list">
                         <p>No budgets added yet.</p>
                     </div>
-
                 </div>
-
             </section>
 
         </div>
 
-
-        <!-- Transaction History -->
-        <section class="panel">
+        <section class="panel history-panel">
 
             <div class="heading">
-
-                <h2>Transaction History</h2>
-
                 <div>
+                    <h2>Transaction History</h2>
+                    <p>View and manage your recent transactions.</p>
+                </div>
 
+                <div class="history-controls">
                     <select id="filter-type">
                         <option value="all">All Types</option>
                         <option value="income">Income</option>
@@ -166,15 +132,11 @@
                     <button id="export-csv" type="button">
                         Export CSV
                     </button>
-
                 </div>
-
             </div>
 
             <div class="scroll">
-
                 <table>
-
                     <thead>
                         <tr>
                             <th>Description</th>
@@ -182,13 +144,12 @@
                             <th>Date</th>
                             <th>Type</th>
                             <th>Amount</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
 
                     <tbody id="transaction-list"></tbody>
-
                 </table>
-
             </div>
 
             <p id="empty-state">
@@ -199,14 +160,10 @@
 
     </main>
 
-
-    <!-- Footer -->
     <footer>
         Personal Budget Planner · Mini Project · Data stays in this browser
     </footer>
 
-
-    <!-- Main JavaScript -->
     <script type="module" src="js/app.js"></script>
 
 </body>
