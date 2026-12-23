@@ -54,8 +54,38 @@ export function initTransactions(onChange) {
 
             const amount = document.createElement("td");
             amount.textContent = money(x.amount);
-
             tr.append(amount);
+
+            // Delete button
+            const action = document.createElement("td");
+            const deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Delete";
+            deleteButton.type = "button";
+            deleteButton.className = "delete-button";
+
+            deleteButton.addEventListener("click", () => {
+
+                const confirmed = confirm(
+                    `Delete transaction "${x.description}"?`
+                );
+
+                if (!confirmed) return;
+
+                const updated = getTransactions()
+                    .filter(item => item.id !== x.id);
+
+                saveTransactions(updated);
+
+                render();
+                onChange();
+
+                msg.textContent = "Transaction deleted successfully!";
+            });
+
+            action.append(deleteButton);
+            tr.append(action);
+
             tbody.append(tr);
         }
     }
@@ -108,11 +138,9 @@ export function initTransactions(onChange) {
         };
 
         all.push(transaction);
-
         saveTransactions(all);
 
         form.reset();
-
         date.value = new Date().toISOString().slice(0, 10);
 
         msg.textContent =
@@ -121,7 +149,6 @@ export function initTransactions(onChange) {
                 : "Expense successfully saved!";
 
         render();
-
         onChange();
     });
 
